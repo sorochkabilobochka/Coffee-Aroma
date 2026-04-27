@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Aroma — Веб-Портал</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #c4b5a3;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .browser-container {
+            background-color: #a68c7a;
+            border-radius: 40px;
+            padding: 15px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo-box {
+            background-color: #f5f5f5;
+            padding: 8px 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid #8b735b;
+            cursor: pointer;
+        }
+
+        .control-dots {
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 15px;
+            height: 15px;
+            background-color: #f5f5f5;
+            border-radius: 50%;
+        }
+
+        .search-bar {
+            background-color: #e3d5c1;
+            height: 45px;
+            border-radius: 25px;
+            width: 100%;
+            border: 1px solid rgba(0,0,0,0.1);
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            color: #4a3728;
+            font-size: 0.9rem;
+        }
+
+        .main-layout {
+            display: flex;
+            gap: 20px;
+            flex-grow: 1;
+        }
+
+        .sidebar {
+            background-color: #4a3728;
+            width: 260px;
+            border-radius: 25px;
+            padding: 30px 15px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .content-area {
+            background-color: #fdf5e6;
+            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+            flex-grow: 1;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
+            overflow-y: auto;
+            max-height: 70vh;
+        }
+
+        .footer-section {
+            background-color: #2d241e;
+            color: #c4b5a3;
+            border-radius: 25px;
+            padding: 25px 40px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .sidebar-nav li {
+            padding: 14px 20px;
+            margin: 8px 0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-nav li:hover, .sidebar-nav li.active {
+            background-color: #634a36;
+            transform: translateX(5px);
+        }
+
+        .content-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: #4a3728;
+            border-bottom: 3px solid #dcd1c1;
+            display: inline-block;
+        }
+
+        .custom-button {
+            background-color: #4a3728;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        .custom-button:hover {
+            background-color: #634a36;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #dcd1c1;
+            margin-bottom: 15px;
+            outline: none;
+            background: white;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #4a3728;
+        }
+
+        .image-card {
+            background-color: #e3d5c1;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .image-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(74, 55, 40, 0.7);
+            color: white;
+            padding: 5px;
+            font-size: 10px;
+            text-align: center;
+            backdrop-filter: blur(2px);
+        }
+
+        /* Стилі для зірочок */
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+
+        .star-rating span {
+            font-size: 2rem;
+            color: #dcd1c1;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .star-rating span:hover,
+        .star-rating span:hover ~ span,
+        .star-rating span.active,
+        .star-rating span.active ~ span {
+            color: #f59e0b;
+        }
+
+        @media (max-width: 900px) {
+            .main-layout { flex-direction: column; }
+            .sidebar { width: 100%; }
+            .footer-section { flex-direction: column; text-align: center; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="browser-container">
+        <!-- Шапка -->
+        <header class="header">
+            <div class="top-bar">
+                <div class="logo-box" onclick="loadPage('home')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C12 2 5 6 5 12C5 18 12 22 12 22C12 22 19 18 19 12C19 6 12 2 12 2Z" fill="#4a3728"/>
+                        <path d="M12 2C14 7 10 9 12 14C14 19 10 22 10 22" stroke="#f5f5f5" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <span class="text-xl">Coffee Aroma</span>
+                </div>
+                <div class="control-dots">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+            <div class="search-bar">
+                <span>🔍 Пошук вашої ідеальної кави у Франківську...</span>
+            </div>
+        </header>
+
+        <!-- Робоча область -->
+        <div class="main-layout">
+            <aside class="sidebar">
+                <h2 class="text-xl font-bold mb-6 px-4">Навігація</h2>
+                <ul class="sidebar-nav" id="main-nav">
+                    <li onclick="loadPage('home')" class="active">Головна</li>
+                    <li onclick="loadPage('order')">Замовити каву</li>
+                    <li onclick="loadPage('review')">Відгуки</li>
+                    <li onclick="loadPage('about')">Про нас</li>
+                    <li onclick="loadPage('contacts')">Контакти</li>
+                </ul>
+            </aside>
+
+            <main class="content-area" id="content-display">
+                <!-- Контент завантажується скриптом -->
+            </main>
+        </div>
+
+        <!-- Футер -->
+        <footer class="footer-section">
+            <div class="flex flex-col gap-1">
+                <p class="font-bold">© 2026 Coffee Aroma. Всі права захищені.</p>
+                <p class="text-xs">вул. Незалежності, 10, Івано-Франківськ, Україна</p>
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white transition-colors">Instagram</a>
+                <a href="#" class="hover:text-white transition-colors">Facebook</a>
+                <a href="#" class="hover:text-white transition-colors">Telegram</a>
+            </div>
+            <div class="text-right">
+                <p class="text-sm">Графік роботи:</p>
+                <p class="font-bold text-sm text-white">Пн-Нд: 08:00 - 21:00</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        let selectedRating = 5;
+
+        const pages = {
+            home: `
+                <div class="fade-in">
+                    <h1 class="content-title">Мистецтво кави у Франківську</h1>
+                    
+                    <div class="bg-amber-100 p-6 rounded-2xl mb-8 flex flex-col md:flex-row items-center gap-6 border border-amber-200 shadow-sm">
+                        <div class="w-full md:w-1/2 h-64 image-card shadow-inner">
+                            <img src="img/Gemini_Generated_Image_czs6jjczs6jjczs6.png" alt="Інтер'єр кав'ярні у Франківську">
+                            <div class="image-overlay">[Інтер'єр кав'ярні у Франківську]</div>
+                        </div>
+                        <div class="md:w-1/2">
+                            <h2 class="text-2xl font-bold text-amber-900 mb-3 text-shadow-sm">Особлива атмосфера</h2>
+                            <p class="text-gray-700">Завітайте до нас у серце Івано-Франківська, де аромат свіжообсмажених зерен переплітається з затишком старовинних вуличок та теплом нашого сервісу.</p>
+                        </div>
+                    </div>
+
+                    <h2 class="text-xl font-bold mb-6 text-amber-900 flex items-center gap-2">
+                        <span>☕</span> Популярне в меню
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 transition hover:shadow-md">
+                            <div class="image-card h-48 mb-3">
+                                <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&q=80&w=400" alt="Класичний Капучино">
+                                <div class="image-overlay">[Класичний Капучино]</div>
+                            </div>
+                            <h3 class="font-bold text-lg">Класичний Капучино</h3>
+                            <p class="text-sm text-gray-500 mb-3">Ніжна пінка та подвійний еспресо.</p>
+                            <span class="inline-block bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-bold text-sm">55 грн</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 transition hover:shadow-md">
+                            <div class="image-card h-48 mb-3">
+                                <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&q=80&w=400" alt="Айс-Лате">
+                                <div class="image-overlay">[Айс-Лате]</div>
+                            </div>
+                            <h3 class="font-bold text-lg">Айс-Лате</h3>
+                            <p class="text-sm text-gray-500 mb-3">Охолоджуючий напій з карамеллю.</p>
+                            <span class="inline-block bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-bold text-sm">65 грн</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 transition hover:shadow-md">
+                            <div class="image-card h-48 mb-3">
+                                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=80&w=400" alt="Мигдалевий Круасан">
+                                <div class="image-overlay">[Мигдалевий Круасан]</div>
+                            </div>
+                            <h3 class="font-bold text-lg">Круасан з мигдалем</h3>
+                            <p class="text-sm text-gray-500 mb-3">Свіжоспечений, хрусткий та солодкий.</p>
+                            <span class="inline-block bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-bold text-sm">48 грн</span>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-700 leading-relaxed bg-white p-6 rounded-2xl border-l-4 border-amber-800 shadow-sm italic">
+                        "Кожне зернятко проходить ретельний відбір та обсмажування за авторською технологією прямо тут, у нашому місті. Ми віримо, що кава — це не просто напій, а ритуал, який об'єднує франківців."
+                    </p>
+                </div>
+            `,
+            order: `
+                <div class="fade-in max-w-lg mx-auto">
+                    <h1 class="content-title">Зробити замовлення</h1>
+                    <form onsubmit="handleForm(event, 'Замовлення отримано!')">
+                        <label class="block mb-2 text-sm font-bold text-amber-900">Ваше ім'я</label>
+                        <input type="text" placeholder="Микола Коваленко" required>
+                        
+                        <label class="block mb-2 text-sm font-bold text-amber-900">Виберіть сорт кави або десерт</label>
+                        <select required>
+                            <option value="">-- Оберіть варіант --</option>
+                            <option>Арабіка Ефіопія (зерно)</option>
+                            <option>Класичний Капучино</option>
+                            <option>Айс-Лате</option>
+                            <option>Круасан з мигдалем</option>
+                        </select>
+                        
+                        <label class="block mb-2 text-sm font-bold text-amber-900">Ваш номер телефону</label>
+                        <input type="tel" placeholder="+38 (0XX) XXX-XX-XX" required>
+                        
+                        <button type="submit" class="custom-button shadow-md">Замовити зараз</button>
+                    </form>
+                </div>
+            `,
+            review: `
+                <div class="fade-in max-w-lg mx-auto">
+                    <h1 class="content-title">Ваш відгук</h1>
+                    <p class="mb-4 text-sm text-gray-600 italic">Ваша думка допомагає нам ставати кращими у Франківську.</p>
+                    <form onsubmit="handleForm(event, 'Дякуємо за ваш відгук!')">
+                        <input type="text" placeholder="Ваше ім'я" required>
+                        <textarea rows="4" placeholder="Поділіться враженнями про нашу каву чи сервіс..." required></textarea>
+                        
+                        <div class="mb-4 bg-white p-3 rounded-xl border border-gray-100">
+                            <span class="text-sm font-bold text-amber-900 block mb-2">Ваша оцінка:</span>
+                            <div class="star-rating" id="star-container">
+                                <span onclick="setRating(5)" data-value="5">★</span>
+                                <span onclick="setRating(4)" data-value="4">★</span>
+                                <span onclick="setRating(3)" data-value="3">★</span>
+                                <span onclick="setRating(2)" data-value="2">★</span>
+                                <span onclick="setRating(1)" data-value="1">★</span>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="custom-button shadow-md">Надіслати відгук</button>
+                    </form>
+                </div>
+            `,
+            about: `
+                <div class="fade-in">
+                    <h1 class="content-title">Про проект</h1>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm italic text-gray-700 border-l-4 border-amber-800 mb-6">
+                        "Ми почали як маленька локальна кав'ярня в Івано-Франківську, а сьогодні ми — спільнота поціновувачів справжньої свіжообсмаженої кави."
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                        <div class="text-gray-600 leading-relaxed">
+                            <p class="mb-4">Ми самостійно обсмажуємо зерна невеликими партіями, щоб кожен житель нашого міста міг скуштувати каву пікової свіжості.</p>
+                            <p>Наша лабораторія — це місце магії, де кожен профіль обсмажування підбирається індивідуально під сорт.</p>
+                        </div>
+                        <div class="image-card h-48 shadow-lg">
+                            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=600" alt="Процес обсмажування зерна">
+                            <div class="image-overlay">[Процес обсмажування зерна]</div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            contacts: `
+                <div class="fade-in">
+                    <h1 class="content-title">Контакти</h1>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm">
+                            <div class="mb-4">
+                                <p class="font-bold text-sm uppercase text-amber-800 tracking-wider">Адреса:</p>
+                                <p class="text-gray-700 text-lg font-bold">м. Івано-Франківськ, вул. Незалежності, 10</p>
+                            </div>
+                            <div class="mb-4">
+                                <p class="font-bold text-sm uppercase text-amber-800 tracking-wider">Телефон:</p>
+                                <p class="text-gray-700 text-lg font-bold">+38 (0342) 77-88-99</p>
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm uppercase text-amber-800 tracking-wider">Email:</p>
+                                <p class="text-gray-700 text-lg font-bold">frankivsk@coffeearoma.ua</p>
+                            </div>
+                        </div>
+                        <div class="image-card h-[250px] shadow-lg border-4 border-white">
+                            <img src="https://images.unsplash.com/photo-1524230572899-a752b3835840?auto=format&fit=crop&q=80&w=600" alt="Мапа Франківська">
+                            <div class="p-4 text-center mt-2 absolute inset-0 flex flex-col items-center justify-center bg-black/30 text-white">
+                                <p class="text-lg font-bold">📍 Наша локація</p>
+                                <p class="text-sm opacity-90">Поруч із легендарною Стометрівкою</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `
+        };
+
+        function setRating(val) {
+            selectedRating = val;
+            const stars = document.querySelectorAll('.star-rating span');
+            stars.forEach(s => {
+                if (parseInt(s.getAttribute('data-value')) === val) {
+                    s.classList.add('active');
+                } else {
+                    s.classList.remove('active');
+                }
+            });
+        }
+
+        function loadPage(pageKey) {
+            const container = document.getElementById('content-display');
+            container.innerHTML = pages[pageKey];
+            
+            // Якщо завантажуємо відгуки, ініціалізуємо поточний рейтинг
+            if (pageKey === 'review') {
+                setRating(selectedRating);
+            }
+            
+            const listItems = document.querySelectorAll('#main-nav li');
+            listItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('onclick').includes(pageKey)) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        function handleForm(event, message) {
+            event.preventDefault();
+            const container = document.getElementById('content-display');
+            container.innerHTML = `
+                <div class="fade-in flex flex-col items-center justify-center h-full text-center p-10">
+                    <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-6 shadow-sm">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="3" class="drop-shadow-sm">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">${message}</h2>
+                    <p class="text-gray-600 max-w-sm">Дякуємо, що ви з нами! Ми робимо все, щоб ваша кава у Франківську була найсмачнішою.</p>
+                    <button onclick="loadPage('home')" class="mt-8 custom-button inline-block w-auto px-10 shadow-lg">Повернутись на головну</button>
+                </div>
+            `;
+        }
+
+        window.onload = () => loadPage('home');
+    </script>
+</body>
+</html>
